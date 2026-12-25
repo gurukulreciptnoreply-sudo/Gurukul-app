@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gurukul Online App — Official Direct Download</title>
+  <meta name="description" content="Official direct APK download page for Gurukul Online App — Gurukul Senior Secondary School, Dhankoli." />
+  <meta name="theme-color" content="#01875f" />
+
+  <!-- Google Fonts: Roboto (Play Store standard) & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --play-green: #01875f;
+      --play-green-hover: #01704f;
+      --play-green-soft: #e6f4ea;
+      --surface-bg: #ffffff;
+      --surface-card: #f8f9fa;
+      --border-hairline: #e5e7eb;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f1f3f4;
+      color: #202124;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle multicolor Play-accent shimmer bar at the very top */
+    .play-shimmer-bar {
+      height: 3.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #4285f4, #34a853, #fbbc05, #ea4335, #01875f, #4285f4);
+      background-size: 260% 100%;
+      animation: shimmerSlide 6s linear infinite;
+    }
+    @keyframes shimmerSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 260% 50%; }
+    }
+
+    /* Hide horizontal scrollbar on screenshot carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Circular SVG Progress Ring around App Icon */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.16s linear;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* In-page Play-style Notification Toast */
+    .play-toast {
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .play-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Bottom Sheet / Modal Transition */
+    .sheet-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet-panel {
+      transform: translateY(24px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    /* Details/Summary smooth arrow rotation */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- In-Page Play-Style Welcome / Status Notification Toast -->
+  <div id="play-toast" role="status" aria-live="polite"
+       class="play-toast fixed top-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[440px] bg-white border border-gray-200 rounded-2xl shadow-xl px-3.5 py-3 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-xl bg-[#e6f4ea] text-[#01875f] flex items-center justify-center shrink-0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+    <div class="min-w-0 flex-1">
+      <p id="toast-title" class="text-[12.5px] font-bold text-[#01875f] leading-tight truncate"></p>
+      <p id="toast-body" class="text-[12.5px] text-gray-700 leading-snug mt-0.5"></p>
+    </div>
+    <button onclick="hideToast()" aria-label="Close"
+            class="w-7 h-7 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center shrink-0">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Centered Mobile-First Play Store Container (max-w-480px on desktop) -->
+  <div class="w-full max-w-[480px] bg-white min-h-screen sm:my-4 sm:min-h-0 sm:rounded-[28px] sm:shadow-xl sm:border sm:border-gray-200 overflow-hidden flex flex-col">
+
+    <!-- Subtle Multicolor Accent Shimmer at Top Edge -->
+    <div class="play-shimmer-bar"></div>
+
+    <!-- 1. Top Play-Style App Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a id="back-hub-link" href="./index.html"
+           class="w-10 h-10 rounded-full hover:bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 shrink-0 transition"
+           aria-label="Back">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </a>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#e6f4ea] text-[#01875f] text-[11.5px] font-semibold truncate">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span id="top-store-badge" class="truncate"></span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Strict Bilingual Toggle Pill -->
+        <div class="inline-flex bg-gray-100 p-0.5 rounded-full border border-gray-200" role="group" aria-label="Language">
+          <button id="lang-hi" onclick="setLang('hi')"
+                  class="px-2.5 py-1 rounded-full text-[12px] font-bold transition min-h-[32px]">हिंदी</button>
+          <button id="lang-en" onclick="setLang('en')"
+                  class="px-2.5 py-1 rounded-full text-[12px] font-bold transition min-h-[32px]">EN</button>
+        </div>
+
+        <!-- Share Button -->
+        <button onclick="handleShare()" aria-label="Share"
+                class="w-10 h-10 rounded-full hover:bg-gray-100 active:bg-gray-200 flex items-center justify-center text-gray-700 transition">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Play Store Scrollable Content -->
+    <main class="flex-1 px-4 pt-5 pb-6 space-y-6">
+
+      <!-- 2. Play Store App Header -->
+      <section class="flex items-start gap-4">
+        <!-- 76x76 Rounded-2xl App Icon + Animated SVG Circular Progress Ring -->
+        <div class="relative w-[84px] h-[84px] flex items-center justify-center shrink-0">
+          <!-- Animated Circular Progress Ring (Visible during download) -->
+          <svg id="icon-progress-svg" class="absolute inset-0 w-full h-full hidden" viewBox="0 0 88 88">
+            <circle cx="44" cy="44" r="40" fill="none" stroke="#e6f4ea" stroke-width="4" />
+            <circle id="icon-progress-ring" class="progress-ring-circle" cx="44" cy="44" r="40"
+                    fill="none" stroke="#01875f" stroke-width="4" stroke-linecap="round"
+                    stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+          </svg>
+
+          <!-- App Icon Box -->
+          <div id="app-icon-box"
+               class="w-[74px] h-[74px] rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-center overflow-hidden transition-transform duration-200">
+            <!-- Populated by JS (iconUrl or built-in SVG emblem) -->
+          </div>
+        </div>
+
+        <!-- Title, Publisher & Verified Pill -->
+        <div class="min-w-0 flex-1 pt-0.5">
+          <h1 id="app-title" class="text-[22px] font-bold text-[#202124] leading-tight tracking-tight"></h1>
+          <p id="app-publisher" class="text-[14px] font-medium text-[#01875f] mt-1 leading-snug"></p>
+          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+            <span id="verified-pill"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e6f4ea] text-[#01875f] text-[11.5px] font-semibold">
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Play Store 4-Column Horizontal Metric Strip -->
+      <section class="grid grid-cols-4 items-center py-2.5 border-y border-gray-100 text-center">
+        <div class="px-1 border-r border-gray-200">
+          <div class="text-[14px] font-bold text-gray-900 flex items-center justify-center gap-0.5">
+            <span>4.9</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#202124"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div id="stat-rating-lbl" class="text-[11px] text-gray-500 mt-0.5 truncate"></div>
+        </div>
+        <div class="px-1 border-r border-gray-200">
+          <div id="stat-size-val" class="text-[14px] font-bold text-gray-900">2.51 MB</div>
+          <div id="stat-size-lbl" class="text-[11px] text-gray-500 mt-0.5 truncate"></div>
+        </div>
+        <div class="px-1 border-r border-gray-200">
+          <div class="inline-flex items-center justify-center border border-gray-800 rounded px-1 text-[11px] font-bold text-gray-900 leading-tight">3+</div>
+          <div id="stat-age-lbl" class="text-[11px] text-gray-500 mt-0.5 truncate"></div>
+        </div>
+        <div class="px-1">
+          <div class="text-[14px] font-bold text-gray-900">5K+</div>
+          <div id="stat-dl-lbl" class="text-[11px] text-gray-500 mt-0.5 truncate"></div>
+        </div>
+      </section>
+
+      <!-- 4. Signature Play Store Full-Width Green One-Click Install Button -->
+      <section class="space-y-2.5">
+        <div id="cta-container" class="flex items-center gap-2">
+          <!-- Primary Install Button -->
+          <button id="install-btn" onclick="startOneClickDownload()"
+                  class="w-full min-h-[48px] px-5 py-3 rounded-full bg-[#01875f] hover:bg-[#01704f] active:scale-[0.985] text-white font-semibold text-[15px] shadow-md shadow-[#01875f]/25 flex items-center justify-center gap-2 transition">
+            <svg id="install-btn-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="install-btn-text"></span>
+          </button>
+
+          <!-- Cancel Button (Shown only while downloading) -->
+          <button id="cancel-btn" onclick="cancelDownload()"
+                  class="hidden min-h-[48px] px-4 py-3 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-semibold text-[14px] shrink-0 transition">
+          </button>
+        </div>
+
+        <!-- Compact Trust Strip + Fallback Direct Link -->
+        <div class="flex flex-col items-center text-center gap-1.5 pt-0.5">
+          <div class="inline-flex items-center gap-1.5 text-[12px] text-gray-600 font-medium">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span id="trust-strip-text"></span>
+          </div>
+          <a id="fallback-apk-link" href="./app-release.apk" download="Gurukul-Online-App-v10.0.apk"
+             onclick="triggerVibrate([25])"
+             class="text-[12px] text-[#01875f] font-medium underline underline-offset-2 hover:text-[#01704f]">
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Play Store Horizontal Scrollable Screenshots Carousel -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 id="preview-heading" class="text-[16px] font-bold text-[#202124]"></h2>
+          <span id="preview-tap-hint" class="text-[11.5px] text-gray-500"></span>
+        </div>
+
+        <div id="screenshots-carousel" class="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 snap-x snap-mandatory">
+          <!-- 4 Interactive Mobile-Frame UI Mockup Cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 6. "About this app" Section -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="about-heading" class="text-[17px] font-bold text-[#202124]"></h2>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <p id="about-desc" class="text-[13.5px] text-gray-700 leading-relaxed"></p>
+
+        <!-- Play-Style Rounded Category Chips -->
+        <div id="category-chips" class="flex flex-wrap gap-2 pt-0.5"></div>
+
+        <!-- "What's new" Callout Box -->
+        <div class="rounded-2xl bg-[#f8f9fa] border border-gray-200 p-3.5 space-y-1">
+          <div class="flex items-center justify-between">
+            <h3 id="whats-new-heading" class="text-[13.5px] font-bold text-gray-900"></h3>
+            <span id="whats-new-ver" class="text-[11.5px] font-semibold text-[#01875f] bg-[#e6f4ea] px-2 py-0.5 rounded-full"></span>
+          </div>
+          <p id="whats-new-text" class="text-[12.5px] text-gray-600 leading-relaxed"></p>
+        </div>
+      </section>
+
+      <!-- 7. "Data Safety & APK Verification" Card -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="safety-heading" class="text-[17px] font-bold text-[#202124]"></h2>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white p-4 space-y-3.5">
+          <!-- 3 Clean Icon Rows -->
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-[#e6f4ea] text-[#01875f] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <p id="sf-row1-t" class="text-[13.5px] font-semibold text-gray-900 leading-snug"></p>
+              <p id="sf-row1-d" class="text-[12px] text-gray-500 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+              </svg>
+            </div>
+            <div>
+              <p id="sf-row2-t" class="text-[13.5px] font-semibold text-gray-900 leading-snug"></p>
+              <p id="sf-row2-d" class="text-[12px] text-gray-500 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <div>
+              <p id="sf-row3-t" class="text-[13.5px] font-semibold text-gray-900 leading-snug"></p>
+              <p id="sf-row3-d" class="text-[12px] text-gray-500 mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Collapsible Safe Public APK File Details -->
+          <details class="pt-2 border-t border-gray-100">
+            <summary class="flex items-center justify-between cursor-pointer py-1.5 text-[13px] font-semibold text-[#01875f] select-none">
+              <span id="apk-details-toggle"></span>
+              <svg class="acc-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="mt-2 bg-[#f8f9fa] rounded-xl p-3 space-y-2 text-[12px]">
+              <div class="flex justify-between gap-2">
+                <span id="spec-pkg-lbl" class="text-gray-500"></span>
+                <span id="spec-pkg-val" class="font-mono font-semibold text-gray-800"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span id="spec-ver-lbl" class="text-gray-500"></span>
+                <span id="spec-ver-val" class="font-semibold text-gray-800"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span id="spec-size-lbl" class="text-gray-500"></span>
+                <span id="spec-size-val" class="font-semibold text-gray-800"></span>
+              </div>
+              <div class="pt-1.5 border-t border-gray-200 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-gray-500 font-medium">SHA-256</span>
+                  <button onclick="copySha256()" id="copy-sha-btn"
+                          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold text-[11.5px] transition">
+                  </button>
+                </div>
+                <code id="spec-sha-val" class="block text-[10.5px] text-gray-600 break-all bg-white border border-gray-200 rounded-lg p-2 font-mono"></code>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8. Quick Install Help & FAQ Accordion -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 id="faq-heading" class="text-[17px] font-bold text-[#202124]"></h2>
+          <button onclick="openInstallGuideModal()" id="open-guide-btn"
+                  class="text-[12.5px] font-semibold text-[#01875f] hover:underline"></button>
+        </div>
+        <div id="faq-list" class="space-y-2"></div>
+      </section>
+
+    </main>
+
+    <!-- 9. Clean School Footer -->
+    <footer class="bg-[#f8f9fa] border-t border-gray-200 px-4 py-5 text-center space-y-3.5">
+      <div>
+        <p id="footer-school" class="text-[14px] font-bold text-gray-900"></p>
+        <p id="footer-loc" class="text-[12px] text-gray-500 mt-0.5"></p>
+      </div>
+
+      <!-- 1-Tap Helpline Call Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a id="helpline-1" href="tel:+919772564359" onclick="triggerVibrate([25])"
+           class="min-h-[42px] px-3.5 py-2 rounded-full bg-white border border-gray-200 text-gray-800 text-[12.5px] font-semibold inline-flex items-center gap-1.5 shadow-xs hover:bg-gray-50 transition">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="helpline-1-txt"></span>
+        </a>
+        <a id="helpline-2" href="tel:+919887071127" onclick="triggerVibrate([25])"
+           class="min-h-[42px] px-3.5 py-2 rounded-full bg-white border border-gray-200 text-gray-800 text-[12.5px] font-semibold inline-flex items-center gap-1.5 shadow-xs hover:bg-gray-50 transition">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="helpline-2-txt"></span>
+        </a>
+      </div>
+
+      <!-- WhatsApp Share Button -->
+      <div>
+        <button onclick="shareWhatsApp()"
+                class="min-h-[44px] px-5 py-2.5 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-[13px] font-semibold inline-flex items-center gap-2 shadow-sm transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span id="footer-wa-btn"></span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 3-Step Install Guide Modal (Auto-slides open after download completes) -->
+  <div id="guide-modal" class="sheet-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+       onclick="if(event.target===this) closeInstallGuideModal()">
+    <div class="sheet-panel w-full max-w-[460px] bg-white rounded-t-[26px] sm:rounded-[26px] p-5 shadow-2xl max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-[#e6f4ea] text-[#01875f] flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="guide-title" class="text-[16.5px] font-bold text-gray-900 leading-tight"></h3>
+            <p id="guide-sub" class="text-[12px] text-gray-500 mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="closeInstallGuideModal()" aria-label="Close"
+                class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 3 Clear Steps -->
+      <div id="guide-steps-list" class="space-y-2.5"></div>
+
+      <!-- Reassuring Tip for Chrome Standard Android Warning -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 flex items-start gap-2.5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p id="guide-chrome-tip" class="text-[12.5px] text-amber-900 leading-snug"></p>
+      </div>
+
+      <button onclick="closeInstallGuideModal()" id="guide-done-btn"
+              class="w-full min-h-[46px] rounded-full bg-[#01875f] hover:bg-[#01704f] text-white font-semibold text-[14.5px] transition">
+      </button>
+    </div>
+  </div>
+
+  <!-- Screenshot Enlarge Lightbox Modal -->
+  <div id="shot-modal" class="sheet-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-4"
+       onclick="if(event.target===this) closeShotModal()">
+    <div class="sheet-panel w-full max-w-[340px] bg-white rounded-[26px] p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="shot-modal-title" class="text-[14.5px] font-bold text-gray-900 truncate"></h3>
+        <button onclick="closeShotModal()" aria-label="Close"
+                class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="shot-modal-body" class="flex justify-center"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EASY TOP CONFIGURATION — Yahan sirf values update karein, baaki code safe hai
+       ========================================================================= */
+    const APK_CONFIG = {
+      // Same GitHub folder mein 'app-release.apk' upload karein YA GitHub Releases direct .apk URL paste karein:
+      apkUrl: "./app-release.apk",
+      apkFileName: "Gurukul-Online-App-v10.0.apk",
+      // Main All-Stores Launching Hub par wapas jaane ka link:
+      backHubUrl: "./index.html",
+      // Optional school logo URL (khali chhodne par built-in crisp SVG school emblem dikhega):
+      iconUrl: "",
+      version: "10.0",
+      size: "2.51 MB",
+      packageName: "com.gurukul.dhankoli",
+      sha256: "9c14f9d6db3e78a9e5ef68a35a20f9094087ecd8c8415ff058b8c7b9335fa193",
+      helpline1: "9772564359",
+      helpline2: "9887071127"
+    };
+
+    /* =========================================================================
+       STRICT BILINGUAL DICTIONARY (Pure Devanagari Hindi & Pure English)
+       ========================================================================= */
+    const DICT = {
+      hi: {
+        topStoreBadge: "आधिकारिक डायरेक्ट स्टोर",
+        appTitle: "गुरुकुल ऑनलाइन ऐप",
+        appPublisher: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली",
+        verifiedPill: "वायरस-मुक्त • आधिकारिक • निःशुल्क",
+        statRating: "अभिभावक रेटिंग",
+        statSize: "ऐप आकार",
+        statAge: "3+ आयु हेतु",
+        statDl: "डाउनलोड",
+        installBtn: `अभी इंस्टॉल करें (${APK_CONFIG.size})`,
+        downloadingBtn: "डाउनलोड हो रहा है…",
+        cancelBtn: "रद्द करें",
+        downloadedBtn: "डाउनलोड पूर्ण ✓ — पुनः डाउनलोड करें",
+        trustStrip: "Avast एवं AVL सुरक्षा सत्यापित • Android 6.0 से 17 तक समर्थित",
+        fallbackLink: "यदि डाउनलोड स्वतः शुरू न हो, तो यहाँ टैप करें",
+        previewHeading: "ऐप की झलकियाँ",
+        previewHint: "बड़ा देखने हेतु टैप करें",
+        aboutHeading: "इस ऐप के बारे में",
+        aboutDesc: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली का आधिकारिक मोबाइल ऐप। छात्र पोर्टल, स्मार्ट उपस्थिति, दैनिक परीक्षा परिणाम, अंकतालिका, ऑनलाइन सीबीटी व छात्रवृत्ति परीक्षा, लाइव बस ट्रैकिंग, स्मार्ट क्लासरूम, विद्यालय सूचनाएँ और शुल्क रसीदें — सब कुछ एक सुरक्षित और हल्के ऐप में।",
+        chips: ["शिक्षा", "विद्यालय पोर्टल", `हल्का ${APK_CONFIG.size}`, "विज्ञापन-मुक्त"],
+        whatsNewHeading: "नया क्या है",
+        whatsNewText: "संस्करण 10.0: बेहतर गति, स्मार्ट उपस्थिति कैलेंडर, त्वरित परिणाम डाउनलोड, ऑनलाइन सीबीटी परीक्षा और सुरक्षित लाइव बस ट्रैकिंग।",
+        safetyHeading: "डेटा सुरक्षा एवं APK सत्यापन",
+        sfRow1T: "वायरस-मुक्त सुरक्षा जांच",
+        sfRow1D: "Avast एवं AVL सुरक्षा परीक्षण में पूर्णतः सुरक्षित सत्यापित।",
+        sfRow2T: "शून्य विज्ञापन एवं छात्र-सुरक्षित",
+        sfRow2D: "केवल शिक्षा और विद्यालय संवाद हेतु निर्मित; कोई बाहरी विज्ञापन नहीं।",
+        sfRow3T: "सभी एंड्रॉइड फ़ोन पर समर्थित",
+        sfRow3D: "Android 6.0 से Android 17 तक प्रत्येक स्मार्टफ़ोन पर सहज संचालन।",
+        apkDetailsToggle: "APK फ़ाइल विवरण देखें",
+        specPkg: "पैकेज नाम",
+        specVer: "संस्करण",
+        specSize: "फ़ाइल आकार",
+        copyBtn: "कॉपी करें",
+        copiedToast: "क्लिपबोर्ड पर कॉपी हो गया।",
+        faqHeading: "इंस्टॉल सहायता एवं प्रश्न",
+        openGuideBtn: "इंस्टॉल गाइड देखें",
+        faqs: [
+          {
+            q: "क्रोम में 'फ़ाइल हानिकारक हो सकती है' संदेश क्यों दिखता है?",
+            a: "यह गूगल क्रोम की सामान्य एंड्रॉइड सूचना है जो प्ले स्टोर के बाहर से डाउनलोड होने वाली हर APK फ़ाइल पर दिखती है। यह विद्यालय का आधिकारिक और वायरस-मुक्त ऐप है — निश्चिंत होकर 'फिर भी डाउनलोड करें' (Download anyway) पर टैप करें।"
+          },
+          {
+            q: "'अज्ञात स्रोतों से इंस्टॉल' अनुमति कैसे दें?",
+            a: "डाउनलोड की गई फ़ाइल खोलने पर फ़ोन एक बार 'सेटिंग्स' खोलने को कहेगा। वहाँ अपने ब्राउज़र के सामने 'इस स्रोत से अनुमति दें' चालू करें और वापस आकर 'इंस्टॉल करें' दबाएँ।"
+          },
+          {
+            q: "भविष्य में नया अपडेट आने पर क्या करना होगा?",
+            a: "नया संस्करण आने पर इसी आधिकारिक लिंक से नई APK फ़ाइल डाउनलोड करके सीधे इंस्टॉल कर लें — आपका पुराना डेटा और लॉगिन सुरक्षित रहेगा।"
+          },
+          {
+            q: "क्या मैं Vivo या OPPO ऐप स्टोर से भी इंस्टॉल कर सकता हूँ?",
+            a: "हाँ। ऊपर दिए गए बैक बटन से मुख्य हब पर जाएँ और अपने फ़ोन ब्रांड के आधिकारिक स्टोर (Vivo V-Appstore या OPPO App Market) से भी सीधे इंस्टॉल कर सकते हैं।"
+          }
+        ],
+        footerSchool: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली",
+        footerLoc: "धनकोली, डीडवाना-कुचामन, राजस्थान — 341516",
+        footerWaBtn: "व्हाट्सएप पर साझा करें",
+        welcomeTitle: `गुरुकुल ऑनलाइन ऐप v${APK_CONFIG.version}`,
+        welcomeBody: "आधिकारिक डायरेक्ट डाउनलोड तैयार है। 1 क्लिक में सुरक्षित इंस्टॉल करें।",
+        guideTitle: "डाउनलोड शुरू हो गया!",
+        guideSub: "इंस्टॉल करने के लिए ये 3 सरल चरण अपनाएँ:",
+        guideSteps: [
+          { t: `1. ${APK_CONFIG.apkFileName} खोलें`, d: "फ़ोन के ऊपर नोटिफिकेशन बार या 'Downloads' फ़ोल्डर में डाउनलोड हुई फ़ाइल पर टैप करें।" },
+          { t: "2. एक बार अनुमति दें", d: "यदि फ़ोन पूछे, तो 'सेटिंग्स' पर टैप करके 'Install unknown apps' को केवल एक बार चालू करें।" },
+          { t: "3. इंस्टॉल करें और खोलें", d: "'इंस्टॉल करें' दबाएँ और ऐप खुलने पर अपनी छात्र आईडी से लॉगिन करें।" }
+        ],
+        guideChromeTip: "यदि क्रोम 'File might be harmful' दिखाए, तो घबराएँ नहीं — यह सामान्य एंड्रॉइड सूचना है। 'Download anyway' पर टैप करें, यह 100% सुरक्षित आधिकारिक विद्यालय ऐप है।",
+        guideDoneBtn: "समझ गया, धन्यवाद",
+        shareText: "गुरुकुल ऑनलाइन ऐप (आधिकारिक डायरेक्ट डाउनलोड):",
+        shots: [
+          { title: "छात्र डैशबोर्ड एवं डिजिटल आईडी", badge: "पोर्टल", sub: "सभी सेवाएँ एक स्क्रीन पर" },
+          { title: "स्मार्ट उपस्थिति कैलेंडर", badge: "96% उपस्थित", sub: "मासिक उपस्थिति एवं अवकाश" },
+          { title: "परीक्षा परिणाम एवं प्रवेश पत्र", badge: "डिजिटल", sub: "अंकतालिका और समय-सारणी" },
+          { title: "ऑनलाइन सीबीटी व लाइव बस GPS", badge: "लाइव", sub: "ऑनलाइन परीक्षा एवं बस सुरक्षा" }
+        ]
+      },
+      en: {
+        topStoreBadge: "Official Direct Store",
+        appTitle: "Gurukul Online App",
+        appPublisher: "Gurukul Senior Secondary School, Dhankoli",
+        verifiedPill: "Virus-Free • Official • Free",
+        statRating: "Parent Rated",
+        statSize: "App Size",
+        statAge: "Rated for 3+",
+        statDl: "Downloads",
+        installBtn: `Install Now — One-Click APK (${APK_CONFIG.size})`,
+        downloadingBtn: "Downloading…",
+        cancelBtn: "Cancel",
+        downloadedBtn: "Downloaded ✓ — Tap to Download Again",
+        trustStrip: "Avast & AVL Security Verified • Works on Android 6.0 to 17",
+        fallbackLink: "If download does not start automatically, tap here",
+        previewHeading: "App Previews",
+        previewHint: "Tap to view larger",
+        aboutHeading: "About this app",
+        aboutDesc: "Official mobile app of Gurukul Senior Secondary School, Dhankoli. Access Student Portal, Smart Attendance, Daily Tests, Digital Marksheets, Online CBT & Scholarship Exams, Live Bus GPS, Smart Classroom, School Notices, and Fee Receipts in one lightweight, secure app.",
+        chips: ["Education", "School Portal", `Lightweight ${APK_CONFIG.size}`, "Ad-Free"],
+        whatsNewHeading: "What's new",
+        whatsNewText: "Version 10.0: Faster loading, Smart Attendance Calendar, instant marksheet download, Online CBT Exams, and Live Bus Tracking.",
+        safetyHeading: "Data Safety & APK Verification",
+        sfRow1T: "Virus-Free Security Scan",
+        sfRow1D: "Verified safe by Avast & AVL security testing.",
+        sfRow2T: "Zero Ads & Student Safe",
+        sfRow2D: "Built purely for education and school communication with no third-party ads.",
+        sfRow3T: "Compatible with All Android Phones",
+        sfRow3D: "Runs smoothly on Android 6.0 through Android 17.",
+        apkDetailsToggle: "APK File Details",
+        specPkg: "Package Name",
+        specVer: "Version",
+        specSize: "File Size",
+        copyBtn: "Copy",
+        copiedToast: "Copied to clipboard.",
+        faqHeading: "Install Help & FAQs",
+        openGuideBtn: "Install Guide",
+        faqs: [
+          {
+            q: "Why does Chrome show 'File might be harmful'?",
+            a: "This is a standard Android Chrome notice shown for every APK downloaded outside Google Play. This is the official, virus-free school app — simply tap 'Download anyway' to continue."
+          },
+          {
+            q: "How do I allow 'Install unknown apps'?",
+            a: "When you open the downloaded APK, Android will prompt you once to open Settings. Toggle 'Allow from this source' for your browser, go back, and tap Install."
+          },
+          {
+            q: "How do I update the app later?",
+            a: "Whenever a new version is released, simply download the latest APK from this same official page and install it directly over the existing app."
+          },
+          {
+            q: "Can I also install from Vivo or OPPO stores?",
+            a: "Yes. Tap the back arrow at the top-left to return to the main hub and choose Vivo V-Appstore or OPPO App Market if you prefer."
+          }
+        ],
+        footerSchool: "Gurukul Senior Secondary School, Dhankoli",
+        footerLoc: "Dhankoli, Didwana-Kuchaman, Rajasthan — 341516",
+        footerWaBtn: "Share on WhatsApp",
+        welcomeTitle: `Gurukul Online App v${APK_CONFIG.version}`,
+        welcomeBody: "Official Direct Download Ready. Tap Install for one-click download.",
+        guideTitle: "Download Started!",
+        guideSub: "Follow these 3 quick steps to install:",
+        guideSteps: [
+          { t: `1. Open ${APK_CONFIG.apkFileName}`, d: "Tap the downloaded file from your notification bar or Downloads folder." },
+          { t: "2. Allow Install Once", d: "If prompted, tap Settings and enable 'Install unknown apps' for your browser once." },
+          { t: "3. Tap Install & Open", d: "Tap Install, then open Gurukul Online App and sign in with your Student ID." }
+        ],
+        guideChromeTip: "If Chrome shows 'File might be harmful', tap 'Download anyway' — it is a standard Android prompt and this is a 100% safe official school app.",
+        guideDoneBtn: "Got it, Close",
+        shareText: "Download Gurukul Online App (Official Direct APK):",
+        shots: [
+          { title: "Student Dashboard & Digital ID", badge: "Portal", sub: "All modules in one tap" },
+          { title: "Smart Attendance Calendar", badge: "96% Present", sub: "Monthly dots & summary" },
+          { title: "Exam Results & Admit Cards", badge: "Digital", sub: "Scorecards & timetable" },
+          { title: "Online CBT & Live Bus GPS", badge: "Live", sub: "CBT tests & bus tracking" }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       STATE & HELPERS
+       ========================================================================= */
+    let currentLang = localStorage.getItem("gurukul_dl_lang") || "hi";
+    let dlState = "idle"; // idle | downloading | done
+    let dlInterval = null;
+    let toastTimer = null;
+    let hasTappedOnce = false;
+
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 40; // ~251.33
+
+    function T() {
+      return DICT[currentLang] || DICT.hi;
+    }
+
+    function triggerVibrate(pattern) {
+      try {
+        if (navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
+
+    /* Built-in Crisp SVG Circular Emblem for Gurukul Senior Secondary School, Dhankoli */
+    function getBuiltInLogoSvg() {
+      return `
+        <svg viewBox="0 0 80 80" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gurukul Emblem">
+          <defs>
+            <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f2942"/>
+              <stop offset="100%" stop-color="#01875f"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" rx="18" fill="url(#gBg)"/>
+          <circle cx="40" cy="40" r="31" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M40 16 61 26 40 36 19 26Z" fill="#ffffff"/>
+          <path d="M26 32v11c0 4 6.3 7.5 14 7.5s14-3.5 14-7.5V32l-14 7-14-7Z" fill="#a7f3d0"/>
+          <rect x="57" y="27" width="2.6" height="14" rx="1.3" fill="#fde047"/>
+          <circle cx="58.3" cy="42.5" r="2.6" fill="#fde047"/>
+          <text x="40" y="64" text-anchor="middle" fill="#ffffff" font-family="Roboto, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8">GURUKUL</text>
+        </svg>`;
+    }
+
+    function showToast(title, body, duration = 4500) {
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-body").textContent = body;
+      const el = document.getElementById("play-toast");
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, duration);
+    }
+
+    function hideToast() {
+      document.getElementById("play-toast").classList.remove("show");
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        triggerVibrate([25]);
+        showToast(T().appTitle, T().copiedToast, 2500);
+      } catch (e) {}
+      ta.remove();
+    }
+
+    /* =========================================================================
+       4 REALISTIC HTML/CSS MOBILE-FRAME SCREENSHOT MOCKUP BUILDERS
+       ========================================================================= */
+    function buildMockupInner(index, large = false) {
+      const t = T();
+      const s = t.shots[index];
+      const frameW = large ? "w-[250px]" : "w-[178px]";
+
+      let screenBody = "";
+      if (index === 0) {
+        // Card 1: Student Dashboard & Digital ID
+        screenBody = `
+          <div class="bg-[#0f2942] text-white p-2.5 rounded-xl space-y-1.5">
+            <div class="flex items-center justify-between text-[9px] opacity-80"><span>GURUKUL ERP</span><span>ID • 2026</span></div>
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-full bg-emerald-400/25 border border-emerald-300/60 flex items-center justify-center text-[10px] font-bold">G</div>
+              <div><div class="text-[10px] font-bold leading-tight">Student ID Card</div><div class="text-[8.5px] text-emerald-200">Class X • Verified</div></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <div class="bg-blue-50 border border-blue-100 rounded-lg p-2 text-center"><div class="w-4 h-4 mx-auto rounded bg-blue-500/20 mb-1"></div><div class="text-[8.5px] font-bold text-blue-900">Portal</div></div>
+            <div class="bg-emerald-50 border border-emerald-100 rounded-lg p-2 text-center"><div class="w-4 h-4 mx-auto rounded bg-emerald-500/20 mb-1"></div><div class="text-[8.5px] font-bold text-emerald-900">Results</div></div>
+            <div class="bg-amber-50 border border-amber-100 rounded-lg p-2 text-center"><div class="w-4 h-4 mx-auto rounded bg-amber-500/20 mb-1"></div><div class="text-[8.5px] font-bold text-amber-900">CBT Test</div></div>
+            <div class="bg-purple-50 border border-purple-100 rounded-lg p-2 text-center"><div class="w-4 h-4 mx-auto rounded bg-purple-500/20 mb-1"></div><div class="text-[8.5px] font-bold text-purple-900">Bus GPS</div></div>
+          </div>`;
+      } else if (index === 1) {
+        // Card 2: Smart Attendance Calendar
+        const dots = ["P","P","P","P","P","H","P","P","A","P","P","P","H","P","P","P","P","P","P","H","P"];
+        screenBody = `
+          <div class="bg-[#01875f] text-white p-2.5 rounded-xl flex items-center justify-between">
+            <div><div class="text-[8.5px] opacity-85">Attendance</div><div class="text-[14px] font-bold">96.2%</div></div>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[8.5px] font-bold">Active</span>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-2 space-y-1.5">
+            <div class="grid grid-cols-7 gap-1 text-center text-[7.5px] font-bold text-gray-400"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            <div class="grid grid-cols-7 gap-1">
+              ${dots.map(d => {
+                const cls = d === "P" ? "bg-emerald-500 text-white" : d === "A" ? "bg-rose-500 text-white" : "bg-amber-200 text-amber-900";
+                return `<span class="w-4 h-4 rounded-full ${cls} text-[7.5px] font-bold flex items-center justify-center mx-auto">${d}</span>`;
+              }).join("")}
+            </div>
+          </div>`;
+      } else if (index === 2) {
+        // Card 3: Exam Results & Admit Cards
+        screenBody = `
+          <div class="bg-indigo-600 text-white p-2.5 rounded-xl">
+            <div class="text-[8.5px] opacity-85">Digital Marksheet</div>
+            <div class="text-[12px] font-bold mt-0.5">Grade A+ • 94.5%</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="bg-white border border-gray-200 rounded-lg px-2 py-1.5 flex justify-between text-[9px]"><span class="font-semibold text-gray-700">Mathematics</span><span class="font-bold text-emerald-700">98/100</span></div>
+            <div class="bg-white border border-gray-200 rounded-lg px-2 py-1.5 flex justify-between text-[9px]"><span class="font-semibold text-gray-700">Science</span><span class="font-bold text-emerald-700">95/100</span></div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1.5 text-center text-[8.5px] font-bold text-[#01875f]">Download Admit Card PDF</div>
+          </div>`;
+      } else {
+        // Card 4: Online CBT & Live Bus GPS
+        screenBody = `
+          <div class="bg-sky-600 text-white p-2.5 rounded-xl flex items-center justify-between">
+            <div><div class="text-[8.5px] opacity-85">Online CBT</div><div class="text-[11px] font-bold">Q 12 / 25</div></div>
+            <span class="px-2 py-0.5 rounded bg-white/20 text-[8.5px] font-mono font-bold">14:20</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[8.5px] font-bold text-emerald-900"><span>Live Bus GPS</span><span class="w-2 h-2 rounded-full bg-emerald-500"></span></div>
+            <div class="h-10 rounded-lg bg-white border border-emerald-100 relative overflow-hidden flex items-center justify-center">
+              <div class="w-4/5 h-0.5 bg-emerald-400"></div>
+              <span class="absolute left-3 w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span class="absolute right-3 w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            </div>
+            <div class="text-[8px] text-emerald-800 font-medium">Route 02 • On Time</div>
+          </div>`;
+      }
+
+      return `
+        <div class="${frameW} shrink-0 rounded-2xl border border-gray-200 bg-[#f8f9fa] p-2.5 flex flex-col justify-between gap-2 shadow-xs">
+          <div class="flex items-center justify-between gap-1">
+            <span class="w-8 h-1 rounded-full bg-gray-300"></span>
+            <span class="px-1.5 py-0.5 rounded-full bg-[#e6f4ea] text-[#01875f] text-[9px] font-bold">${s.badge}</span>
+          </div>
+          <div class="space-y-1.5">${screenBody}</div>
+          <div class="pt-1 border-t border-gray-200/80">
+            <div class="text-[11px] font-bold text-gray-900 leading-tight">${s.title}</div>
+            <div class="text-[10px] text-gray-500 mt-0.5 leading-tight">${s.sub}</div>
+          </div>
+        </div>`;
+    }
+
+    /* =========================================================================
+       RENDER UI IN ACTIVE LANGUAGE
+       ========================================================================= */
+    function renderUI() {
+      const t = T();
+      document.documentElement.lang = currentLang;
+
+      // Language pill active state
+      const btnHi = document.getElementById("lang-hi");
+      const btnEn = document.getElementById("lang-en");
+      btnHi.className = `px-2.5 py-1 rounded-full text-[12px] font-bold transition min-h-[32px] ${currentLang === "hi" ? "bg-[#01875f] text-white shadow-xs" : "text-gray-600"}`;
+      btnEn.className = `px-2.5 py-1 rounded-full text-[12px] font-bold transition min-h-[32px] ${currentLang === "en" ? "bg-[#01875f] text-white shadow-xs" : "text-gray-600"}`;
+
+      // Top bar & header
+      document.getElementById("back-hub-link").href = APK_CONFIG.backHubUrl || "./index.html";
+      document.getElementById("top-store-badge").textContent = t.topStoreBadge;
+      document.getElementById("app-title").textContent = t.appTitle;
+      document.getElementById("app-publisher").textContent = t.appPublisher;
+      document.getElementById("verified-pill").textContent = t.verifiedPill;
+
+      // App Icon (optional image with SVG fallback)
+      const iconBox = document.getElementById("app-icon-box");
+      if (APK_CONFIG.iconUrl && APK_CONFIG.iconUrl.trim()) {
+        iconBox.innerHTML = `<img src="${APK_CONFIG.iconUrl}" alt="${t.appTitle}" class="w-full h-full object-contain p-1" onerror="this.parentElement.innerHTML=getBuiltInLogoSvg()" />`;
+      } else {
+        iconBox.innerHTML = getBuiltInLogoSvg();
+      }
+
+      // Metric strip
+      document.getElementById("stat-rating-lbl").textContent = t.statRating;
+      document.getElementById("stat-size-val").textContent = APK_CONFIG.size;
+      document.getElementById("stat-size-lbl").textContent = t.statSize;
+      document.getElementById("stat-age-lbl").textContent = t.statAge;
+      document.getElementById("stat-dl-lbl").textContent = t.statDl;
+
+      // Install button text (preserves idle/done state)
+      updateInstallButtonLabel();
+      document.getElementById("cancel-btn").textContent = t.cancelBtn;
+      document.getElementById("trust-strip-text").textContent = t.trustStrip;
+
+      const fbLink = document.getElementById("fallback-apk-link");
+      fbLink.href = APK_CONFIG.apkUrl;
+      fbLink.setAttribute("download", APK_CONFIG.apkFileName);
+      fbLink.textContent = t.fallbackLink;
+
+      // Screenshots carousel
+      document.getElementById("preview-heading").textContent = t.previewHeading;
+      document.getElementById("preview-tap-hint").textContent = t.previewHint;
+      document.getElementById("screenshots-carousel").innerHTML = [0, 1, 2, 3].map(idx => `
+        <button type="button" onclick="openShotModal(${idx})" class="text-left snap-start focus:outline-none active:scale-[0.98] transition">
+          ${buildMockupInner(idx, false)}
+        </button>`).join("");
+
+      // About section
+      document.getElementById("about-heading").textContent = t.aboutHeading;
+      document.getElementById("about-desc").textContent = t.aboutDesc;
+      document.getElementById("category-chips").innerHTML = t.chips.map(c =>
+        `<span class="px-3 py-1 rounded-full border border-gray-300 bg-white text-gray-700 text-[12px] font-medium">${c}</span>`
+      ).join("");
+      document.getElementById("whats-new-heading").textContent = t.whatsNewHeading;
+      document.getElementById("whats-new-ver").textContent = `v${APK_CONFIG.version}`;
+      document.getElementById("whats-new-text").textContent = t.whatsNewText;
+
+      // Data safety & APK verification
+      document.getElementById("safety-heading").textContent = t.safetyHeading;
+      document.getElementById("sf-row1-t").textContent = t.sfRow1T;
+      document.getElementById("sf-row1-d").textContent = t.sfRow1D;
+      document.getElementById("sf-row2-t").textContent = t.sfRow2T;
+      document.getElementById("sf-row2-d").textContent = t.sfRow2D;
+      document.getElementById("sf-row3-t").textContent = t.sfRow3T;
+      document.getElementById("sf-row3-d").textContent = t.sfRow3D;
+
+      document.getElementById("apk-details-toggle").textContent = t.apkDetailsToggle;
+      document.getElementById("spec-pkg-lbl").textContent = t.specPkg;
+      document.getElementById("spec-pkg-val").textContent = APK_CONFIG.packageName;
+      document.getElementById("spec-ver-lbl").textContent = t.specVer;
+      document.getElementById("spec-ver-val").textContent = APK_CONFIG.version;
+      document.getElementById("spec-size-lbl").textContent = t.specSize;
+      document.getElementById("spec-size-val").textContent = APK_CONFIG.size;
+      document.getElementById("copy-sha-btn").textContent = t.copyBtn;
+      document.getElementById("spec-sha-val").textContent = APK_CONFIG.sha256;
+
+      // FAQs
+      document.getElementById("faq-heading").textContent = t.faqHeading;
+      document.getElementById("open-guide-btn").textContent = t.openGuideBtn;
+      document.getElementById("faq-list").innerHTML = t.faqs.map(item => `
+        <details class="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+          <summary class="px-4 py-3.5 cursor-pointer flex items-center justify-between gap-3 text-[13.5px] font-semibold text-gray-900 select-none min-h-[48px]">
+            <span>${item.q}</span>
+            <svg class="acc-chevron shrink-0 text-gray-500" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-[12.5px] text-gray-600 leading-relaxed border-t border-gray-100 bg-[#f8f9fa]">
+            ${item.a}
+          </div>
+        </details>`).join("");
+
+      // Footer
+      document.getElementById("footer-school").textContent = t.footerSchool;
+      document.getElementById("footer-loc").textContent = t.footerLoc;
+      document.getElementById("helpline-1").href = `tel:+91${APK_CONFIG.helpline1}`;
+      document.getElementById("helpline-1-txt").textContent = APK_CONFIG.helpline1;
+      document.getElementById("helpline-2").href = `tel:+91${APK_CONFIG.helpline2}`;
+      document.getElementById("helpline-2-txt").textContent = APK_CONFIG.helpline2;
+      document.getElementById("footer-wa-btn").textContent = t.footerWaBtn;
+
+      // Install Guide Modal text
+      document.getElementById("guide-title").textContent = t.guideTitle;
+      document.getElementById("guide-sub").textContent = t.guideSub;
+      document.getElementById("guide-steps-list").innerHTML = t.guideSteps.map(st => `
+        <div class="rounded-2xl bg-[#f8f9fa] border border-gray-200 p-3">
+          <div class="text-[13px] font-bold text-gray-900">${st.t}</div>
+          <div class="text-[12px] text-gray-600 mt-0.5 leading-snug">${st.d}</div>
+        </div>`).join("");
+      document.getElementById("guide-chrome-tip").textContent = t.guideChromeTip;
+      document.getElementById("guide-done-btn").textContent = t.guideDoneBtn;
+    }
+
+    function setLang(lang) {
+      triggerVibrate([25]);
+      currentLang = lang === "en" ? "en" : "hi";
+      localStorage.setItem("gurukul_dl_lang", currentLang);
+      renderUI();
+    }
+
+    /* =========================================================================
+       ONE-CLICK PLAY STORE DOWNLOAD FLOW + CIRCULAR ICON PROGRESS RING
+       ========================================================================= */
+    function updateInstallButtonLabel(pct = 0) {
+      const t = T();
+      const btn = document.getElementById("install-btn");
+      const txt = document.getElementById("install-btn-text");
+      const cancelBtn = document.getElementById("cancel-btn");
+
+      if (dlState === "downloading") {
+        txt.textContent = `${t.downloadingBtn} ${pct}%`;
+        btn.classList.remove("bg-[#01875f]", "hover:bg-[#01704f]");
+        btn.classList.add("bg-[#016a4b]");
+        cancelBtn.classList.remove("hidden");
+      } else if (dlState === "done") {
+        txt.textContent = t.downloadedBtn;
+        btn.classList.remove("bg-[#016a4b]");
+        btn.classList.add("bg-[#01875f]", "hover:bg-[#01704f]");
+        cancelBtn.classList.add("hidden");
+      } else {
+        txt.textContent = t.installBtn;
+        btn.classList.remove("bg-[#016a4b]");
+        btn.classList.add("bg-[#01875f]", "hover:bg-[#01704f]");
+        cancelBtn.classList.add("hidden");
+      }
+    }
+
+    function setIconRingProgress(pct) {
+      const svg = document.getElementById("icon-progress-svg");
+      const ring = document.getElementById("icon-progress-ring");
+      const iconBox = document.getElementById("app-icon-box");
+
+      if (pct <= 0 || pct >= 100) {
+        svg.classList.add("hidden");
+        iconBox.style.transform = "scale(1)";
+        ring.style.strokeDashoffset = RING_CIRCUMFERENCE;
+        return;
+      }
+      svg.classList.remove("hidden");
+      iconBox.style.transform = "scale(0.84)";
+      const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
+      ring.style.strokeDashoffset = offset.toFixed(2);
+    }
+
+    function triggerRealApkDownload() {
+      const a = document.createElement("a");
+      a.href = APK_CONFIG.apkUrl;
+      a.setAttribute("download", APK_CONFIG.apkFileName);
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function startOneClickDownload() {
+      if (dlState === "downloading") return;
+
+      // Subtle haptic feedback on tap
+      triggerVibrate([35, 30, 50]);
+
+      // Start real APK file download immediately
+      triggerRealApkDownload();
+
+      // Morph button + animated Play-style circular progress ring around app icon
+      dlState = "downloading";
+      let pct = 8;
+      setIconRingProgress(pct);
+      updateInstallButtonLabel(pct);
+
+      clearInterval(dlInterval);
+      dlInterval = setInterval(() => {
+        pct += Math.floor(Math.random() * 14) + 10;
+        if (pct >= 100) {
+          pct = 100;
+          clearInterval(dlInterval);
+          setIconRingProgress(100);
+          dlState = "done";
+          updateInstallButtonLabel(100);
+          openInstallGuideModal();
+        } else {
+          setIconRingProgress(pct);
+          updateInstallButtonLabel(pct);
+        }
+      }, 220);
+    }
+
+    function cancelDownload() {
+      clearInterval(dlInterval);
+      dlState = "idle";
+      setIconRingProgress(0);
+      updateInstallButtonLabel(0);
+    }
+
+    /* =========================================================================
+       MODALS, SHARE & COPY ACTIONS
+       ========================================================================= */
+    function openInstallGuideModal() {
+      document.getElementById("guide-modal").classList.add("open");
+    }
+    function closeInstallGuideModal() {
+      document.getElementById("guide-modal").classList.remove("open");
+    }
+
+    function openShotModal(idx) {
+      triggerVibrate([20]);
+      document.getElementById("shot-modal-title").textContent = T().shots[idx].title;
+      document.getElementById("shot-modal-body").innerHTML = buildMockupInner(idx, true);
+      document.getElementById("shot-modal").classList.add("open");
+    }
+    function closeShotModal() {
+      document.getElementById("shot-modal").classList.remove("open");
+    }
+
+    function copySha256() {
+      copyTextSafe(APK_CONFIG.sha256);
+    }
+
+    async function handleShare() {
+      triggerVibrate([25]);
+      const url = window.location.href;
+      const text = `${T().shareText} ${url}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: T().appTitle, text: T().shareText, url });
+          return;
+        } catch (e) {}
+      }
+      copyTextSafe(url);
+    }
+
+    function shareWhatsApp() {
+      triggerVibrate([25]);
+      const url = window.location.href;
+      const msg = encodeURIComponent(`${T().shareText} ${url}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+    }
+
+    /* =========================================================================
+       BOOT & AUTO-DOWNLOAD (?auto=1) SUPPORT
+       ========================================================================= */
+    window.addEventListener("pointerdown", () => {
+      if (!hasTappedOnce) {
+        hasTappedOnce = true;
+        triggerVibrate([20]);
+      }
+    }, { once: true });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderUI();
+
+      // Welcoming Play-style in-page notification toast on open
+      setTimeout(() => {
+        showToast(T().welcomeTitle, T().welcomeBody, 4500);
+      }, 350);
+
+      // Optional ?auto=1 support for instant one-click download flow
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("auto") === "1") {
+        setTimeout(() => {
+          startOneClickDownload();
+        }, 1200);
+      }
+    });
+  </script>
+</body>
+</html>
